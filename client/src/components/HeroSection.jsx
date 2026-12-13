@@ -261,17 +261,17 @@ export default function HeroSection() {
           INFO object at the top of this file. */}
       <div
         data-who-card
-        className={`absolute bottom-[6%] left-4 z-30 w-52 border-2 border-ink bg-cream p-4 text-ink shadow-hard will-change-transform sm:left-8 lg:left-[4vw] lg:w-60 ${INFO.who.rotate}`}
+        className={`absolute bottom-[6%] left-4 z-30 w-56 border-2 border-ink bg-cream p-5 text-ink shadow-hard will-change-transform sm:left-8 lg:left-[4vw] lg:w-72 lg:p-6 xl:w-[22rem] xl:p-7 ${INFO.who.rotate}`}
       >
         {/* washi tape strip */}
         <div
           aria-hidden="true"
-          className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-2 bg-ink/15"
+          className="absolute -top-3.5 left-1/2 h-7 w-24 -translate-x-1/2 -rotate-2 bg-ink/15"
         />
-        <p className="font-display text-base uppercase tracking-wide">
+        <p className="font-display text-lg uppercase tracking-wide sm:text-xl lg:text-2xl">
           {INFO.who.title}
         </p>
-        <ul className="mt-2 space-y-1 font-mono text-[11px] font-bold uppercase leading-tight tracking-wide text-ink/75">
+        <ul className="mt-3 space-y-1.5 font-mono text-xs font-bold uppercase leading-snug tracking-wide text-ink/75 sm:text-sm lg:space-y-2 lg:text-[15px]">
           {INFO.who.lines.map((line) => (
             <li key={line}>+ {line}</li>
           ))}

@@ -242,9 +242,15 @@ export default function HeroSection() {
         aria-hidden="true"
         className="halftone-dots absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]"
       />
+      {/* Mirror of the top wash — the same reach from the bottom edge,
+          so the halftone print feels balanced top-to-bottom */}
       <div
         aria-hidden="true"
-            className="halftone-dots absolute bottom-0 right-0 h-72 w-72 opacity-70 [mask-image:radial-gradient(circle_at_bottom_right,black_20%,transparent_70%)]"
+        className="halftone-dots absolute inset-0 opacity-60 [mask-image:linear-gradient(to_top,black,transparent_55%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="halftone-dots absolute bottom-0 right-0 h-96 w-96 opacity-70 [mask-image:radial-gradient(circle_at_bottom_right,black_35%,transparent_75%)]"
       />
 
       {/* ABOUT ME flanks — the finished sheet is a clean asymmetric
@@ -274,7 +280,7 @@ export default function HeroSection() {
 
       <p
         data-statement
-        className="absolute bottom-[6%] right-4 z-30 max-w-xs text-left font-sans text-base font-semibold leading-snug text-ink will-change-transform sm:right-8 sm:text-lg lg:right-[4vw] lg:max-w-sm lg:text-xl"
+        className="absolute bottom-[13%] right-6 z-30 max-w-[17rem] text-left font-sans text-lg font-semibold leading-snug text-ink will-change-transform sm:right-10 sm:max-w-xs sm:text-xl lg:right-[5vw] lg:max-w-sm lg:text-2xl"
       >
         {INFO.statement}
       </p>

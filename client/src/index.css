@@ -86,12 +86,6 @@
   }
 }
 
-@keyframes ticker-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 .dot-pulse {
   animation: dot-pulse 1.7s ease-in-out infinite;
 }
@@ -100,16 +94,9 @@
   animation: cue-bob 1.7s ease-in-out infinite;
 }
 
-/* INFO ticker strip on the hero paper sheet (two identical halves,
-   so -50% loops seamlessly) */
-.ticker-track {
-  animation: ticker-scroll 24s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dot-pulse,
-  .cue-bob,
-  .ticker-track {
+  .cue-bob {
     animation: none;
   }
 }

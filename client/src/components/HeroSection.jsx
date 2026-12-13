@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Asterisk, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import TornPaperEdge from "./TornPaperEdge";
 import PortraitSticker from "./PortraitSticker";
 
@@ -11,68 +11,26 @@ const NAME = "TANMAY RONGRE";
 const NAME_SIZE = "text-[clamp(2.3rem,9.5vw,9rem)]";
 
 /* ======================================================================
-   ★  INFO PAGE — EDIT ME!  ★
-   Everything about you on the yellow sheet lives here. Change the words,
-   add/remove cards, tilt them (`rotate`), or move them (`pos` uses
-   Tailwind classes — e.g. `left-[4vw] top-[11%]`, `bottom-[10%]`).
-   Cards with `lines` render as bullet facts; cards with `links` render
-   as clickable sticker links. On small screens only the first card
-   shows — add `lg:block` (already on the others) or remove `hidden`
-   to show a card on mobile too.
+   ABOUT ME — EDIT ME!  ★
+   The yellow sheet's two flank elements live here:
+     - `who`       → the single taped index card, lower-left of the portrait
+     - `statement` → the editorial paragraph printed directly on the yellow,
+                     lower-right of the portrait
+   Edit the words freely; tweak `who.rotate` to re-tilt the card.
    ====================================================================== */
 const INFO = {
-  // Text inside the black pill stuck over the torn seam
-  pill: "Info — all about me",
-
-  cards: [
-    {
-      title: "Who?",
-      rotate: "-rotate-2",
-      pos: "absolute left-4 top-[12%] w-44 sm:left-8 lg:left-[4vw] lg:top-[11%] lg:w-56",
-      lines: [
-        "Tanmay Rongre",
-        "MERN-stack developer",
-        "React · Node · GSAP",
-        "Somewhere on the internet",
-      ],
-    },
-    {
-      title: "My stack",
-      rotate: "rotate-[1.5deg]",
-      pos: "absolute right-[4vw] top-[10%] hidden w-52 lg:block",
-      lines: [
-        "MongoDB ✦ Express",
-        "React ✦ Node.js",
-        "GSAP ✦ Tailwind CSS",
-        "Forever learning",
-      ],
-    },
-    {
-      title: "Right now",
-      rotate: "rotate-1",
-      pos: "absolute bottom-[10%] left-[5vw] hidden w-52 lg:block",
-      lines: [
-        "Building this portfolio",
-        "Polishing scroll animations",
-        "Open to internships",
-        "Coffee level: critical",
-      ],
-    },
-    {
-      title: "Say hi",
-      rotate: "-rotate-1",
-      pos: "absolute bottom-[12%] right-[5vw] hidden w-48 lg:block",
-      // ✏️ swap these placeholder URLs for your real profiles
-      links: [
-        { label: "GitHub", href: "https://github.com/" },
-        { label: "LinkedIn", href: "https://www.linkedin.com/" },
-        { label: "Email me", href: "mailto:hello@example.com" },
-      ],
-    },
-  ],
-
-  // Scrolling strip along the bottom of the sheet (repeat freely)
-  ticker: "Open to work ✦ MERN stack ✦ React ✦ Node.js ✦ GSAP ✦ Tailwind ✦ ",
+  who: {
+    title: "WHO?",
+    rotate: "-rotate-2",
+    lines: [
+      "TANMAY RONGRE, 18",
+      "FULL-STACK & APPLIED AI",
+      "BUILDING FROM AMRAVATI, IN",
+      "SHIP FAST, OBSESS OVER CRAFT",
+    ],
+  },
+  statement:
+    "I build high-impact products by combining AI-assisted workflows with hands-on coding knowledge to engineer scalable architectures.",
 };
 
 /**
@@ -83,10 +41,11 @@ const INFO = {
  *             behind it (the reveal shares the dot's exact timing + easing,
  *             so the dot's edge IS the reveal edge — the name trails it).
  *   Phase 3 — a torn-edge yellow paper sheet rises from the bottom and the
- *             portrait sticker pops up over the seam. The sheet carries the
- *             funky INFO page (see the INFO object below): tilted sticker
- *             cards around the portrait, an INFO pill on the seam, and a
- *             ticker strip along the sheet's bottom edge.
+ *             portrait sticker pops up over the seam. The finished frame is
+ *             a clean asymmetric 3-element composition: the TANMAY RONGRE
+ *             slab heading up top, portrait centred at the bottom, a single
+ *             taped WHO? index card lower-left, and an editorial statement
+ *             printed directly on the yellow lower-right (see INFO below).
  *
  * Travel distances are measured from the rendered name width, so the dot
  * lands exactly on the name's edges at any viewport size.
@@ -105,8 +64,8 @@ export default function HeroSection() {
       const cornerNotes = root.querySelectorAll("[data-corner-note]");
       const paperSheet = root.querySelector("[data-paper-sheet]");
       const portraitSticker = root.querySelector("[data-portrait-sticker]");
-      const infoCards = root.querySelectorAll("[data-info-card]");
-      const infoPill = root.querySelector("[data-info-pill]");
+      const whoCard = root.querySelector("[data-who-card]");
+      const statement = root.querySelector("[data-statement]");
 
       // Centre → name edge distance, measured live from the lettering.
       const measureTravel = () =>
@@ -120,14 +79,14 @@ export default function HeroSection() {
       gsap.set(nameReveal, { clipPath: "inset(0% 100% 0% 0%)" });
       gsap.set(paperSheet, { yPercent: 100 });
       gsap.set(portraitSticker, { y: 170, rotation: 5, opacity: 0 });
-      gsap.set([infoPill, ...infoCards], { opacity: 0, y: 26, scale: 0.9 });
+      gsap.set([whoCard, statement], { opacity: 0, y: 26, scale: 0.9 });
 
       // Reduced motion: compose the finished hero statically, no pin/scrub.
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.set(nameReveal, { clipPath: "inset(0% 0% 0% 0%)" });
         gsap.set(paperSheet, { yPercent: 0 });
         gsap.set(portraitSticker, { y: 0, rotation: -2, opacity: 1 });
-        gsap.set([infoPill, ...infoCards], { opacity: 1, y: 0, scale: 1 });
+        gsap.set([whoCard, statement], { opacity: 1, y: 0, scale: 1 });
         gsap.set([dot, scrollCue, ...cornerNotes], { opacity: 0 });
         return;
       }
@@ -175,7 +134,7 @@ export default function HeroSection() {
           3.5,
         )
         .to(
-          [infoPill, ...infoCards],
+          [whoCard, statement],
           {
             opacity: 1,
             y: 0,
@@ -265,8 +224,8 @@ export default function HeroSection() {
       <span className="dot-pulse block h-full w-full rounded-full bg-paper shadow-[3px_3px_0_0_#fff6ef]" />
     </div>
 
-    {/* Torn yellow paper sheet — rises in Phase 3 and becomes the
-        INFO page: halftone print, sticker cards, seam pill, ticker */}
+    {/* Torn yellow paper sheet — rises in Phase 3 and carries the About Me
+        flanks: WHO? index card (lower-left) + statement (lower-right) */}
     <div
       data-paper-sheet
       className="absolute inset-x-0 bottom-0 top-[7vh] z-20 will-change-transform"
@@ -288,76 +247,37 @@ export default function HeroSection() {
             className="halftone-dots absolute bottom-0 right-0 h-72 w-72 opacity-70 [mask-image:radial-gradient(circle_at_bottom_right,black_20%,transparent_70%)]"
       />
 
-      {/* INFO collage — funky sticker cards taped around the portrait.
-          Copy/position/tilt all come from the INFO object at the top
-          of this file. Lives inside the sheet so the cards ride up
-          with it; z-30 here = above the paper, below the portrait. */}
-      {INFO.cards.map((card) => (
-        <div
-          key={card.title}
-          data-info-card
-          className={`${card.pos} ${card.rotate} z-30 border-2 border-ink bg-cream p-4 text-ink shadow-hard will-change-transform`}
-        >
-          {/* washi tape strip */}
-          <div
-            aria-hidden="true"
-            className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-2 bg-ink/15"
-          />
-          <p className="font-display text-base uppercase tracking-wide">
-            {card.title}
-          </p>
-          {card.lines ? (
-            <ul className="mt-2 space-y-1 font-mono text-[11px] font-bold uppercase leading-tight tracking-wide text-ink/75">
-              {card.lines.map((line) => (
-                <li key={line}>✦ {line}</li>
-              ))}
-            </ul>
-          ) : (
-            <ul className="mt-2 space-y-1.5">
-              {card.links.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider underline decoration-2 underline-offset-4 transition-colors hover:text-ink/60"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
-
-      {/* INFO pill stuck over the torn seam */}
+      {/* ABOUT ME flanks — the finished sheet is a clean asymmetric
+          3-element composition under the name: the taped WHO? index card
+          lower-left and the editorial statement printed directly on the
+          yellow, lower-right. Both share the same bottom edge so they sit
+          visually balanced either side of the portrait. Copy lives in the
+          INFO object at the top of this file. */}
       <div
-        data-info-pill
-        className="absolute left-1/2 top-0 z-30 -translate-x-1/2 -translate-y-1/2 -rotate-2 will-change-transform"
+        data-who-card
+        className={`absolute bottom-[6%] left-4 z-30 w-52 border-2 border-ink bg-cream p-4 text-ink shadow-hard will-change-transform sm:left-8 lg:left-[4vw] lg:w-60 ${INFO.who.rotate}`}
       >
-        <span className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-cream shadow-hard-cream">
-          <Asterisk className="h-4 w-4 text-paper" strokeWidth={2.5} />
-          {INFO.pill}
-        </span>
+        {/* washi tape strip */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-2 bg-ink/15"
+        />
+        <p className="font-display text-base uppercase tracking-wide">
+          {INFO.who.title}
+        </p>
+        <ul className="mt-2 space-y-1 font-mono text-[11px] font-bold uppercase leading-tight tracking-wide text-ink/75">
+          {INFO.who.lines.map((line) => (
+            <li key={line}>+ {line}</li>
+          ))}
+        </ul>
       </div>
 
-      {/* Ticker strip along the bottom of the sheet — two identical
-          halves so the CSS marquee loops seamlessly */}
-      <div className="absolute inset-x-0 bottom-0 z-30 overflow-hidden border-t-2 border-ink bg-ink py-2 text-paper">
-        <div className="ticker-track flex w-max whitespace-nowrap">
-          {[0, 1].map((half) => (
-            <span
-              key={half}
-              aria-hidden={half === 1}
-              className="font-mono text-[11px] font-bold uppercase tracking-[0.25em]"
-            >
-              {INFO.ticker.repeat(4)}
-            </span>
-          ))}
-        </div>
-      </div>
+      <p
+        data-statement
+        className="absolute bottom-[6%] right-4 z-30 max-w-xs text-left font-sans text-base font-semibold leading-snug text-ink will-change-transform sm:right-8 sm:text-lg lg:right-[4vw] lg:max-w-sm lg:text-xl"
+      >
+        {INFO.statement}
+      </p>
     </div>
 
     {/* Portrait sticker, anchored by its TOP edge at the old size's

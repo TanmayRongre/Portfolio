@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Zine / punk-collage theme tokens (Tailwind v4 @theme)              */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #030202;
+  --color-paper: #fdd82d;
+  --color-cream: #fff6ef;
+
+  --font-display: "Alfa Slab One", "Georgia", serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --shadow-hard: 6px 6px 0 0 #030202;
+  --shadow-hard-sm: 3px 3px 0 0 #030202;
+  --shadow-hard-lg: 10px 12px 0 0 #030202;
+  --shadow-hard-cream: 6px 6px 0 0 #fff6ef;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink font-sans text-cream antialiased;
+  }
+
+  ::selection {
+    background-color: #fdd82d;
+    color: #030202;
+  }
+}
+
+/* Comic halftone dot textures (matching the megaphone sticker ref) */
+@utility halftone-dots {
+  background-image: radial-gradient(
+    circle,
+    rgb(3 2 2 / 0.18) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 14px 14px;
+}
+
+@utility halftone-dots-light {
+  background-image: radial-gradient(
+    circle,
+    rgb(255 246 239 / 0.16) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 14px 14px;
+}
+
+/* Outlined "ghost" lettering for the name underlay / display words */
+@utility text-stroke-cream {
+  -webkit-text-stroke: 2px #fff6ef;
+  color: transparent;
+}
+
+@utility text-stroke-ink {
+  -webkit-text-stroke: 2px #030202;
+  color: transparent;
+}
+
+/* Idle motion (kept on CSS so it never fights the scrubbed GSAP tweens) */
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.28);
+  }
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.55;
+  }
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.dot-pulse {
+  animation: dot-pulse 1.7s ease-in-out infinite;
+}
+
+.cue-bob {
+  animation: cue-bob 1.7s ease-in-out infinite;
+}
+
+/* INFO ticker strip on the hero paper sheet (two identical halves,
+   so -50% loops seamlessly) */
+.ticker-track {
+  animation: ticker-scroll 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-pulse,
+  .cue-bob,
+  .ticker-track {
+    animation: none;
+  }
+}

@@ -121,10 +121,15 @@ function TopTornPaperCut({ className = "" }) {
   );
 }
 
+/**
+ * Pronounced inverted-U (∩) jagged bottom paper tear with folded paper flaps.
+ * Stays low under the side flanks and arches high in the center to tuck
+ * directly beneath the centered portrait.
+ */
 function BottomTornPaperCut({ className = "" }) {
   return (
     <svg
-      viewBox="0 0 1440 220"
+      viewBox="0 0 1440 320"
       preserveAspectRatio="none"
       aria-hidden="true"
       className={className}
@@ -160,41 +165,44 @@ function BottomTornPaperCut({ className = "" }) {
         </linearGradient>
       </defs>
 
+      {/* Low outer wings rising steeply into a centered inverted-U arch */}
       <path
         filter="url(#tear-shadow)"
         fill="#FFF6EF"
-        d="M0,220 L0,158 L42,166 L88,142 L134,152 L195,126 L248,132 L322,96 L388,108 L452,80 L520,88 L595,62 L668,72 L725,48 L792,66 L868,54 L942,82 L1018,74 L1095,104 L1164,98 L1238,128 L1312,120 L1382,150 L1440,144 L1440,220 Z"
+        data-bottom-tear-fill
+        d="M0,320 L0,275 L55,282 L115,266 L180,274 L245,254 L310,260 L370,232 L425,198 L472,148 L515,114 L562,74 L615,58 L668,38 L720,46 L776,34 L832,54 L882,70 L930,110 L974,146 L1020,194 L1074,230 L1135,256 L1200,250 L1265,272 L1330,264 L1390,280 L1440,272 L1440,320 Z"
       />
 
+      {/* Curled / folded paper flaps following the inverted-U slope */}
       <polygon
         filter="url(#flap-shadow)"
         fill="url(#flap-grad-a)"
-        points="18,162 110,147 74,205"
+        points="115,266 196,269 156,308"
       />
       <polygon
         filter="url(#flap-shadow)"
         fill="url(#flap-grad-b)"
-        points="298,107 390,108 352,152"
+        points="425,198 472,148 476,214"
       />
       <polygon
         filter="url(#flap-shadow)"
         fill="url(#flap-grad-a)"
-        points="515,87 606,65 568,124"
+        points="562,74 635,50 606,108"
       />
       <polygon
         filter="url(#flap-shadow)"
         fill="url(#flap-grad-b)"
-        points="975,78 1072,96 1014,128"
+        points="812,47 882,70 838,108"
       />
       <polygon
         filter="url(#flap-shadow)"
         fill="url(#flap-grad-a)"
-        points="1152,99 1244,126 1178,162"
+        points="974,146 1020,194 966,210"
       />
       <polygon
         filter="url(#flap-shadow)"
         fill="url(#flap-grad-b)"
-        points="1352,138 1440,144 1408,196"
+        points="1265,272 1348,268 1304,310"
       />
     </svg>
   );
@@ -225,7 +233,9 @@ export default function HeroSection() {
         const scrollCue = root.querySelector("[data-scroll-cue]");
         const cornerNotes = root.querySelectorAll("[data-corner-note]");
         const paperSheet = root.querySelector("[data-paper-sheet]");
+        const paperBg = root.querySelector("[data-paper-bg]");
         const bottomTear = root.querySelector("[data-bottom-tear]");
+        const bottomTearFill = root.querySelector("[data-bottom-tear-fill]");
         const portraitSticker = root.querySelector("[data-portrait-sticker]");
         const whoCard = root.querySelector("[data-who-card]");
         const statement = root.querySelector("[data-statement]");
@@ -274,7 +284,7 @@ export default function HeroSection() {
             trigger: root,
             start: "top top",
             // Shorter runway on mobile so touch-scrolling feels snappy
-            end: () => `+=${window.innerHeight * (isMobile ? 3.4 : 4.4)}`,
+            end: () => `+=${window.innerHeight * (isMobile ? 4.2 : 5.4)}`,
             scrub: 1,
             pin: true,
             anticipatePin: 1,
@@ -351,6 +361,24 @@ export default function HeroSection() {
               stagger: 0.12,
             },
             5.1,
+          );
+
+        // PHASE 5 — Pinned Color Swap: invert yellow & cream before unpinning
+        // into the next section.
+        tl.to(
+          paperBg,
+          { backgroundColor: "#FFF6EF", duration: 1.0, ease: "power2.inOut" },
+          6.0,
+        )
+          .to(
+            bottomTearFill,
+            { fill: "#FDD82D", duration: 1.0, ease: "power2.inOut" },
+            6.0,
+          )
+          .to(
+            whoCard,
+            { backgroundColor: "#FDD82D", duration: 1.0, ease: "power2.inOut" },
+            6.0,
           );
       },
     );
@@ -442,7 +470,7 @@ export default function HeroSection() {
         data-paper-sheet
         className="absolute inset-0 z-20 will-change-transform"
       >
-        <div className="absolute inset-0 bg-paper" />
+        <div data-paper-bg className="absolute inset-0 bg-paper" />
         <div
           aria-hidden="true"
           className="halftone-dots absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]"

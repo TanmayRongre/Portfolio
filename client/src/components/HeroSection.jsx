@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronDown } from "lucide-react";
-import TornPaperEdge from "./TornPaperEdge";
+import { Asterisk, ChevronDown } from "lucide-react";
 import PortraitSticker from "./PortraitSticker";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,6 +27,49 @@ const INFO = {
   statement:
     "I build high-impact products by combining AI-assisted workflows with hands-on coding knowledge to engineer scalable architectures.",
 };
+
+/* ======================================================================
+   METHODOLOGY — PHASE 5 EDIT ME! ★
+   Five tactile steps on an inverted-U (∩) arc around THE PROCESS badge.
+   `pos` = wrapper position (centred via -translate-x/y-1/2 on the <li>);
+   the inner <article data-step-card> is what GSAP scales/rotates.
+   ====================================================================== */
+const METHOD_STEPS = [
+  {
+    num: 1,
+    title: "DEFINE",
+    body: "UNDERSTAND THE PROBLEM, USER CONTEXT, AND SYSTEM SCOPE.",
+    pos: "left-[18%] top-[60%] md:left-[12%] md:top-[58%]",
+  },
+  {
+    num: 2,
+    title: "DESIGN",
+    body: "PLAN THE ARCHITECTURE, COMPONENT HIERARCHY, AND DATA FLOW.",
+    pos: "left-[34%] top-[46%] md:left-[29%] md:top-[41%]",
+  },
+  {
+    num: 3,
+    title: "BUILD",
+    body: "TRANSLATE BLUEPRINTS INTO ROBUST, HIGH-PERFORMANCE CODE.",
+    pos: "left-1/2 top-[32%] md:top-[31%]",
+  },
+  {
+    num: 4,
+    title: "REVIEW",
+    body: "AUDIT LOGIC, TEST EDGE CASES, BENCHMARK SPEED, AND POLISH UX.",
+    pos: "left-[66%] top-[46%] md:left-[71%] md:top-[41%]",
+  },
+  {
+    num: 5,
+    title: "LAUNCH",
+    body: "DEPLOY TO PRODUCTION, CONNECT DOMAINS, AND MONITOR PERFORMANCE.",
+    pos: "left-[82%] top-[60%] md:left-[88%] md:top-[58%]",
+  },
+];
+const STEP_TILTS = [-3, 2, -1.5, 2.5, -2.5];
+// Stepped zigzag ribbon linking the card centres (viewBox 1000×600 space).
+const TRAIL_PATH =
+  "M120 348 L205 272 L248 288 L340 208 L435 196 L500 180 L565 196 L660 208 L752 288 L795 272 L880 348";
 
 /**
  * Arched jagged bottom paper tear with folded/curled paper flaps & soft shadows.
@@ -208,6 +250,78 @@ function BottomTornPaperCut({ className = "" }) {
   );
 }
 
+/**
+ * THE PROCESS medallion — the portrait's paper-curl morph target.
+ * Irregular paper-cut disc, dashed stamp ring, halftone texture and
+ * circular display typography. Rendered at scale 0 until Phase 5 unfolds it.
+ */
+function ProcessBadge() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative aspect-square w-[min(46vw,180px)] md:w-[min(30vw,320px)]"
+    >
+      {/* Irregular paper-cut disc with thick sticker border */}
+      <div
+        className="absolute inset-0 border-[3px] border-ink bg-paper shadow-hard-lg"
+        style={{ borderRadius: "48% 52% 51% 49% / 49% 48% 52% 51%" }}
+      />
+      {/* Halftone stamp texture */}
+      <div
+        className="halftone-dots absolute inset-[3%] opacity-50"
+        style={{ borderRadius: "48% 52% 51% 49% / 49% 48% 52% 51%" }}
+      />
+      {/* Dashed stencil ring */}
+      <div className="absolute inset-[7%] rounded-full border-2 border-dashed border-ink/60" />
+      {/* Curved stamp typography */}
+      <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full">
+        <defs>
+          <path
+            id="process-badge-ring"
+            d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"
+            fill="none"
+          />
+        </defs>
+        <text
+          fontSize="11"
+          letterSpacing="2"
+          fill="#030202"
+          fontWeight={700}
+          className="font-mono uppercase"
+        >
+          <textPath href="#process-badge-ring" textLength="458" lengthAdjust="spacingAndGlyphs">
+            THE PROCESS • DEFINE • DESIGN • BUILD • REVIEW • LAUNCH •
+          </textPath>
+        </text>
+      </svg>
+      {/* Centre stamp */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-ink">
+        <Asterisk
+          className="h-6 w-6 animate-spin [animation-duration:14s] md:h-9 md:w-9"
+          strokeWidth={2.5}
+        />
+        <p className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.35em] md:text-xs">
+          The
+        </p>
+        <p
+          className="font-display text-[clamp(1.5rem,7vw,3.4rem)] uppercase leading-none"
+          style={{ textShadow: "0.05em 0.05em 0 #FFF6EF" }}
+        >
+          PROCESS
+        </p>
+        <p className="mt-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.25em] text-ink/70 md:text-[11px]">
+          Define → Launch
+        </p>
+      </div>
+      {/* Washi tape */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-3 bg-cream/70 shadow-hard-sm md:h-7 md:w-28"
+      />
+    </div>
+  );
+}
+
 export default function HeroSection() {
   const rootRef = useRef(null);
 
@@ -231,8 +345,17 @@ export default function HeroSection() {
         const nameReveal = root.querySelector("[data-name-reveal]");
         const nameGhost = root.querySelector("[data-name-ghost]");
         const scrollCue = root.querySelector("[data-scroll-cue]");
+        const scrollCueEnd = root.querySelector("[data-scroll-cue-end]");
         const cornerNotes = root.querySelectorAll("[data-corner-note]");
         const paperSheet = root.querySelector("[data-paper-sheet]");
+        const aboutStage = root.querySelector("[data-about-stage]");
+        const methodStage = root.querySelector("[data-method-stage]");
+        const methodHeader = root.querySelectorAll("[data-method-header-item]");
+        const processBadge = root.querySelector("[data-process-badge]");
+        const trailGhost = root.querySelector("[data-trail-ghost]");
+        const trailDraw = root.querySelector("[data-trail-draw]");
+        const stepCards = root.querySelectorAll("[data-step-card]");
+        const stepChips = root.querySelectorAll("[data-step-chip]");
         const paperBg = root.querySelector("[data-paper-bg]");
         const bottomTear = root.querySelector("[data-bottom-tear]");
         const bottomTearFill = root.querySelector("[data-bottom-tear-fill]");
@@ -244,14 +367,27 @@ export default function HeroSection() {
           Math.max(0, (nameText?.offsetWidth ?? 0) / 2 - 4);
         let travel = measureTravel();
 
-        // Reduced motion: jump straight to the clean finished About Me frame.
+        // Reduced motion: skip the choreography, land on the finished
+        // Methodology frame (the end state of the pinned timeline).
         if (reduceMotion) {
           gsap.set(nameLockup, { opacity: 0, y: -80 });
-          gsap.set(paperSheet, { yPercent: 0 });
-          gsap.set(bottomTear, { yPercent: 0 });
-          gsap.set(portraitSticker, { y: 0, rotation: -2, scale: 1, opacity: 1 });
-          gsap.set([whoCard, statement], { opacity: 1, x: 0, y: 0, scale: 1 });
           gsap.set([dot, scrollCue, ...cornerNotes], { opacity: 0 });
+          gsap.set(scrollCueEnd, { opacity: 1 });
+          gsap.set(paperSheet, { yPercent: 0 });
+          gsap.set(paperBg, { backgroundColor: "#FFF6EF" });
+          gsap.set(bottomTear, { yPercent: 0 });
+          gsap.set(bottomTearFill, { fill: "#FDD82D" });
+          gsap.set([whoCard, statement, portraitSticker], { opacity: 0 });
+          gsap.set(methodStage, { autoAlpha: 1 });
+          gsap.set(methodHeader, { opacity: 1, y: 0 });
+          gsap.set(processBadge, { opacity: 1, scale: 1 });
+          gsap.set(trailGhost, { opacity: 0.55 });
+          if (trailDraw) {
+            const len = trailDraw.getTotalLength();
+            gsap.set(trailDraw, { strokeDasharray: len, strokeDashoffset: 0 });
+          }
+          gsap.set(stepCards, { opacity: 1, scale: 1 });
+          gsap.set(stepChips, { backgroundColor: "#FDD82D", color: "#030202" });
           return;
         }
 
@@ -277,14 +413,44 @@ export default function HeroSection() {
           y: 22,
           scale: 0.94,
         });
-
+        // Phase 5 initial states — Methodology layer stays hidden until then.
+        gsap.set(methodStage, { autoAlpha: 0 });
+        gsap.set(methodHeader, { opacity: 0, y: isMobile ? 18 : 26 });
+        gsap.set(processBadge, {
+          opacity: 0,
+          scale: 0,
+          rotation: -16,
+          transformOrigin: "50% 50%",
+          willChange: "transform,opacity",
+        });
+        if (trailDraw) {
+          const len = trailDraw.getTotalLength();
+          gsap.set(trailDraw, {
+            strokeDasharray: len,
+            strokeDashoffset: len,
+            opacity: 1,
+          });
+        }
+        gsap.set(trailGhost, { opacity: 0 });
+        gsap.set(stepCards, {
+          opacity: 0,
+          scale: 0.62,
+          y: 26,
+          transformOrigin: "50% 50%",
+          willChange: "transform,opacity",
+        });
+        // Preserve each card's hand-placed tilt through the GSAP transforms.
+        stepCards.forEach((card, i) => {
+          gsap.set(card, { rotation: STEP_TILTS[i] });
+        });
+        gsap.set(stepChips, { backgroundColor: "rgba(3,2,2,0)", color: "#FFF6EF" });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: root,
             start: "top top",
-            // Shorter runway on mobile so touch-scrolling feels snappy
-            end: () => `+=${window.innerHeight * (isMobile ? 4.2 : 5.4)}`,
+            // Runway now spans Phases 1–5; still snappier on touch.
+            end: () => `+=${window.innerHeight * (isMobile ? 6.4 : 7.6)}`,
             scrub: 1,
             pin: true,
             anticipatePin: 1,
@@ -363,23 +529,61 @@ export default function HeroSection() {
             5.1,
           );
 
-        // PHASE 5 — Pinned Color Swap: invert yellow & cream before unpinning
-        // into the next section.
-        tl.to(
-          paperBg,
-          { backgroundColor: "#FFF6EF", duration: 1.0, ease: "power2.inOut" },
-          6.0,
-        )
-          .to(
-            bottomTearFill,
-            { fill: "#FDD82D", duration: 1.0, ease: "power2.inOut" },
-            6.0,
+        // PHASE 5 — About → Methodology, still pinned. (Sub-acts below:)
+        // 5a colour swap + About exit · 5b paper-curl → medallion ·
+        // 5c header reveal · 5d stepped trail + sequential step reveals.
+        // 5a — simultaneous colour inversion (sheet ↔ bottom cut) + exits.
+        tl.to(paperBg, { backgroundColor: "#FFF6EF", duration: 1.15, ease: "power2.inOut" }, 6.0)
+          .to(bottomTearFill, { fill: "#FDD82D", duration: 1.15, ease: "power2.inOut" }, 6.0)
+          .to(whoCard, {
+            x: isMobile ? 0 : -46, y: 56, scale: 0.86, rotation: -5,
+            opacity: 0, duration: 0.95, ease: "power2.in",
+          }, 6.0)
+          .to(statement, {
+            x: isMobile ? 0 : 46, y: 56, scale: 0.86, rotation: 4,
+            opacity: 0, duration: 0.95, ease: "power2.in",
+          }, 6.08)
+          .to(aboutStage, { autoAlpha: 0, duration: 0.01 }, 7.0);
+        // 5b — paper-curl morph: portrait folds down into the seam, badge unfolds.
+        gsap.set(portraitSticker, { transformPerspective: 900, transformOrigin: "50% 100%" });
+        tl.to(portraitSticker, {
+          scaleY: 0.22, scaleX: 0.72, rotationX: 58, rotation: -10, y: 64,
+          opacity: 0, duration: 0.8, ease: "power2.in",
+        }, 6.05)
+          .to(processBadge, {
+            opacity: 1, scale: 1, rotation: 0, rotationX: 0, scaleY: 1,
+            duration: 0.85, ease: "back.out(1.5)",
+          }, 6.8);
+        // 5c — Methodology header surfaces above the sheet.
+        tl.to(methodStage, { autoAlpha: 1, duration: 0.01 }, 6.55)
+          .to(methodHeader, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.12 }, 6.55)
+          .to(trailGhost, { opacity: 0.55, duration: 0.6, ease: "power1.out" }, 6.7);
+
+        // 5d — progressive left → right reveal: each segment draws the trail
+        // forward as its card scales up, settles, and its chip lights yellow.
+        const trailLen = trailDraw ? trailDraw.getTotalLength() : 0;
+        const stepStarts = [7.0, 8.0, 9.0, 10.0, 11.0];
+        stepCards.forEach((card, i) => {
+          const t = stepStarts[i];
+          tl.to(
+            trailDraw,
+            {
+              strokeDashoffset: trailLen * (1 - (i + 1) / 5),
+              duration: 0.85,
+              ease: "power2.inOut",
+            },
+            t,
           )
-          .to(
-            whoCard,
-            { backgroundColor: "#FDD82D", duration: 1.0, ease: "power2.inOut" },
-            6.0,
-          );
+            .to(card, {
+              opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.7)",
+            }, t + 0.15)
+            .to(stepChips[i], {
+              backgroundColor: "#FDD82D", color: "#030202",
+              duration: 0.35, ease: "power1.out",
+            }, t + 0.45);
+        });
+        // Settle hold (11.85 → 12.55) — full Methodology frame before unpin.
+        tl.to(scrollCueEnd, { opacity: 1, y: -6, duration: 0.4, ease: "power1.out" }, 11.9);
       },
     );
 
@@ -501,7 +705,10 @@ export default function HeroSection() {
       {/* CENTERED ABOUT ME STAGE
           Mobile:  Portrait (top) → WHO? card (middle) → Statement (bottom)
           Desktop: WHO? card (left) · Portrait (centre) · Statement (right) */}
-      <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-5 pb-[12vh] pt-[10vh] sm:px-8 md:py-0 lg:px-[5vw]">
+      <div
+        data-about-stage
+        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-5 pb-[12vh] pt-[10vh] sm:px-8 md:py-0 lg:px-[5vw]"
+      >
         <div className="grid w-full max-w-7xl grid-cols-1 items-center gap-7 sm:gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-8 lg:gap-12">
           {/* WHO? card — 2nd on mobile, 1st (left) on desktop */}
           <div className="order-2 flex justify-center md:order-1 md:justify-start">
@@ -547,14 +754,144 @@ export default function HeroSection() {
         </div>
       </div>
 
+      {/* ============ PHASE 5 — METHODOLOGY STAGE (revealed ~6.55s) ============ */}
+      <div
+        data-method-stage
+        aria-label="Methodology"
+        className="absolute inset-0 z-30 opacity-0"
+      >
+        {/* Header — tag / display heading / italic subtitle */}
+        {/* Halftone stamp texture over the cream canvas */}
+        <div
+          aria-hidden="true"
+          className="halftone-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(circle_at_50%_45%,transparent_35%,black_85%)]"
+        />
+
+        {/* Header — tag / display heading / italic subtitle */}
+        <div className="absolute inset-x-0 top-0 z-10 px-5 pt-[11vh] text-center sm:px-8 md:pt-[9vh] lg:px-[5vw]">
+          <p
+            data-method-header-item
+            className="inline-block border-2 border-ink bg-cream px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-ink shadow-hard-sm sm:text-xs"
+          >
+            [ 03 / METHODOLOGY ]
+          </p>
+          <h2
+            data-method-header-item
+            className="mt-4 font-display text-[clamp(1.55rem,6.2vw,4.6rem)] uppercase leading-[1.05] tracking-tight text-ink"
+            style={{ textShadow: "0.045em 0.045em 0 #FDD82D" }}
+          >
+            AI-assisted builds.{" "}
+            <span className="font-sans font-bold italic tracking-normal">
+              Hands-on coding.
+            </span>
+          </h2>
+          <p
+            data-method-header-item
+            className="mx-auto mt-2.5 max-w-xl font-sans text-[13px] font-medium italic text-ink/70 sm:text-base"
+          >
+            *A disciplined architectural loop from concept definition to
+            production launch.*
+          </p>
+        </div>
+
+        {/* Step rail + trail + badge — positions are % of the stage box */}
+        <div className="absolute inset-0">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1000 600"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          >
+            <path
+              data-trail-ghost
+              d={TRAIL_PATH}
+              fill="none"
+              stroke="#030202"
+              strokeWidth="16"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              shapeRendering="crispEdges"
+              opacity="0"
+            />
+            <path
+              data-trail-draw
+              d={TRAIL_PATH}
+              fill="none"
+              stroke="#FDD82D"
+              strokeWidth="9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              shapeRendering="crispEdges"
+            />
+          </svg>
+
+          {/* Central THE PROCESS medallion */}
+          <div className="absolute left-1/2 top-[66%] z-[5] -translate-x-1/2 -translate-y-1/2 md:top-[64%]">
+            <div data-process-badge className="will-change-transform">
+              <ProcessBadge />
+            </div>
+          </div>
+
+          {/* Five step cards on the inverted-U arc */}
+          <ol className="absolute inset-0 list-none">
+            {METHOD_STEPS.map((step, i) => (
+              <li
+                key={step.title}
+                className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 ${step.pos}`}
+              >
+                <article
+                  data-step-card
+                  className="w-[min(34vw,150px)] border-2 border-ink bg-cream p-2.5 text-ink shadow-hard will-change-transform sm:w-[min(30vw,180px)] sm:p-3.5 md:w-44 md:p-4 lg:w-52"
+                  style={{ transform: `rotate(${STEP_TILTS[i]}deg)` }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute -top-2.5 left-1/2 h-4 w-12 -translate-x-1/2 bg-ink/15 sm:w-14"
+                    style={{ transform: `translateX(-50%) rotate(${STEP_TILTS[i] * -1.2}deg)` }}
+                  />
+                  <div className="flex items-center gap-2">
+                    <span
+                      data-step-chip
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-ink font-mono text-[11px] font-bold text-cream sm:h-7 sm:w-7 sm:text-xs"
+                    >
+                      {step.num}
+                    </span>
+                    <h3 className="font-display text-[13px] uppercase leading-none tracking-wide sm:text-base lg:text-lg">
+                      {step.num} · {step.title}
+                    </h3>
+                  </div>
+                  <p className="mt-1.5 font-mono text-[8.5px] font-bold uppercase leading-snug tracking-wide text-ink/75 sm:mt-2 sm:text-[10px] lg:text-[11px]">
+                    {step.body}
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
       {/* Scroll cue */}
       <div
         data-scroll-cue
-        className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 sm:bottom-8"
+        data-scroll-cue-start
+        className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 opacity-0 sm:bottom-8"
       >
         <div className="flex flex-col items-center gap-1.5 text-cream/70 sm:gap-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.35em] sm:text-[11px]">
             Scroll
+          </span>
+          <ChevronDown className="cue-bob h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.5} />
+        </div>
+      </div>
+
+      {/* Phase 5 exit cue — visible only on the settled Methodology frame */}
+      <div
+        data-scroll-cue-end
+        className="pointer-events-none absolute bottom-5 left-1/2 z-40 -translate-x-1/2 opacity-0 sm:bottom-7"
+      >
+        <div className="flex flex-col items-center gap-1.5 text-ink/70 sm:gap-2">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.35em] sm:text-[11px]">
+            Keep scrolling
           </span>
           <ChevronDown className="cue-bob h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.5} />
         </div>
